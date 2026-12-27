@@ -119,7 +119,8 @@ export function renderDonutChart(container, segments, { title = 'Phân bổ tỷ
     vermilion: 'var(--accent-vermilion)',
     bronze: 'var(--accent-bronze)',
     success: 'var(--status-success)',
-    warning: 'var(--status-warning)'
+    warning: 'var(--status-warning)',
+    danger: 'var(--status-danger)'
   };
 
   const arcs = segments
@@ -142,7 +143,7 @@ export function renderDonutChart(container, segments, { title = 'Phân bổ tỷ
             <span style="width:10px;height:10px;border-radius:2px;background:${palette[seg.tone] || palette.indigo};display:inline-block;"></span>
             ${esc(seg.label)}
           </span>
-          <strong class="tabular-nums" style="color:var(--ink-primary);">${seg.value} (${pct}%)</strong>
+          <strong class="tabular-nums" style="color:var(--ink-primary);white-space:nowrap;">${seg.value} (${pct}%)</strong>
         </li>
       `;
     })

@@ -32,8 +32,10 @@ export async function runAiEventSummarizer({ title, year, detail, periods, simul
   const text = `${cleanTitle} ${detail || ''}`.toLowerCase();
   let matchedPeriod = periods.find((p) => numYear >= p.startYear && numYear <= p.endYear) || periods[0];
 
-  if (text.includes('hồ chí minh') || text.includes('nguyễn ái quốc') || text.includes('nhà rồng')) {
+  if (text.includes('hồ chí minh') || text.includes('nguyễn ái quốc') || text.includes('nhà rồng') || text.includes('văn miếu') || text.includes('quốc tử giám')) {
     matchedPeriod = periods.find((p) => p.code === 'CD6') || matchedPeriod;
+  } else if (text.includes('thăng long') || text.includes('đại việt') || text.includes('giữ nước') || text.includes('dời đô')) {
+    matchedPeriod = periods.find((p) => p.code === 'CD3') || matchedPeriod;
   } else if (text.includes('asean') || text.includes('băng cốc') || text.includes('đông nam á')) {
     matchedPeriod = periods.find((p) => p.code === 'CD2') || matchedPeriod;
   } else if (text.includes('đổi mới') || text.includes('đại hội vi') || text.includes('kinh tế thị trường')) {
