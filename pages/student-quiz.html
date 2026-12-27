@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Phòng thi thử Tốt nghiệp THPT môn Lịch sử chuẩn 2025 (Phần I 4 lựa chọn + Phần II Đúng/Sai tư liệu), luyện theo 6 chủ đề 3 bộ SGK và ôn câu làm sai.">
+  <title>Ôn thi Tốt nghiệp THPT | TimeLine — Sử Ký Ngày Nay</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Ôn tập & Thi thử Tốt nghiệp THPT</h1>
+          <p class="mb-0">Ngân hàng 60 câu hỏi Đề thi TN THPT thật (2021–2025 + Đề tham khảo 2025) đủ Phần I và Phần II Đúng/Sai kèm liên kết Trục thời gian.</p>
+        </div>
+        <div class="toolbar-group" role="tablist" aria-label="Chế độ ôn thi">
+          <button type="button" role="tab" class="filter-chip is-active" data-quiz-mode="mock">Thi thử THPT (50 phút)</button>
+          <button type="button" role="tab" class="filter-chip" data-quiz-mode="practice">Luyện theo Chủ đề / Năm</button>
+          <button type="button" role="tab" class="filter-chip" data-quiz-mode="review">Ôn câu sai & Lịch sử</button>
+        </div>
+      </div>
+
+      <div id="quiz-workspace"></div>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initStudentQuiz } from '../js/modules/student-quiz.js';
+    initStudentQuiz();
+  </script>
+</body>
+</html>
