@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tạo tài khoản Học sinh hoặc Giáo viên trên hệ thống học Lịch sử THPT TimeLine · Sử Ký Ngày Nay.">
+  <title>Đăng ký tài khoản | TimeLine — Sử Ký Ngày Nay</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="auth-stage">
+    <section class="auth-showcase" aria-label="Quyền lợi thành viên">
+      <img class="auth-showcase-bg" src="../assets/images/van-mieu-quoc-tu-giam.jpg" alt="" width="1280" height="855">
+      <div class="auth-showcase-content">
+        <span class="chip chip-bronze mb-3">Tài khoản học tập GDPT 2018</span>
+        <h2 style="font-size:clamp(1.7rem,2.6vw,2.4rem);margin-bottom:14px;">Lưu tiến độ đọc sử liệu và bảng điểm thi thử TN THPT</h2>
+        <p style="max-width:44ch;opacity:0.9;">
+          Tài khoản đăng ký được lưu ngay vào Mock API của hệ thống, cho phép sử dụng đầy đủ Trục thời gian, Sơ đồ nhân quả, Phòng thi 60 câu và Nộp bài tự luận.
+        </p>
+      </div>
+      <div class="auth-showcase-content" style="font-size:0.84rem;opacity:0.84;">
+        Ảnh tư liệu: Văn Miếu – Quốc Tử Giám, Hà Nội (Wikimedia Commons, CC BY 2.0).
+      </div>
+    </section>
+
+    <section class="auth-form-pane">
+      <div class="auth-card surface-panel-elevated panel-pad-lg">
+        <h1 style="font-size:1.85rem;margin-bottom:6px;">Tạo tài khoản mới</h1>
+        <p class="mb-4" style="font-size:0.92rem;">Chọn vai trò Học sinh hoặc Giáo viên để bắt đầu sử dụng hệ thống.</p>
+
+        <div id="register-alert" class="surface-panel mb-4" role="alert" hidden style="border-left:4px solid var(--status-danger);background:var(--status-danger-soft);color:var(--status-danger);font-size:0.88rem;padding:12px 14px;"></div>
+
+        <form id="register-form" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="reg-name">Họ và tên <span class="field-required">*</span></label>
+            <input class="field-control" id="reg-name" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Hoàng Minh" required aria-describedby="reg-name-err">
+            <span class="field-error" id="reg-name-err"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-email">Email <span class="field-required">*</span></label>
+            <input class="field-control" id="reg-email" type="email" autocomplete="email" placeholder="minh.nh@thpt-suky.edu.vn" required aria-describedby="reg-email-err">
+            <span class="field-error" id="reg-email-err"></span>
+          </div>
+
+          <div class="two-col-grid" style="gap:12px;">
+            <div class="field-group">
+              <label class="field-label" for="reg-role">Vai trò <span class="field-required">*</span></label>
+              <select class="field-control" id="reg-role">
+                <option value="student">Học sinh THPT</option>
+                <option value="teacher">Giáo viên Lịch sử</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="reg-class">Lớp / Tổ chuyên môn</label>
+              <input class="field-control" id="reg-class" type="text" placeholder="12A1 hoặc Tổ Sử">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-password">Mật khẩu <span class="field-required">*</span></label>
+            <input class="field-control" id="reg-password" type="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" required aria-describedby="reg-password-err">
+            <span class="field-error" id="reg-password-err"></span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="reg-confirm">Xác nhận mật khẩu <span class="field-required">*</span></label>
+            <input class="field-control" id="reg-confirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required aria-describedby="reg-confirm-err">
+            <span class="field-error" id="reg-confirm-err"></span>
+          </div>
+
+          <button type="submit" class="btn-gallery btn-primary-gallery" style="width:100%;">Tạo tài khoản</button>
+        </form>
+
+        <p class="mt-4 mb-0" style="font-size:0.88rem;text-align:center;">
+          Đã có tài khoản? <a href="login.html" style="font-weight:600;">Đăng nhập ngay</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initRegisterPage } from '../js/modules/common.js';
+    initRegisterPage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bảng điều khiển Giáo viên Lịch sử: theo dõi tiến độ lớp 12, điểm thi thử TN THPT, bài tự luận chờ chấm và kho học liệu.">
+  <title>Tổng quan giảng dạy — Giáo viên | TimeLine</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Bảng điều khiển Giáo viên Lịch sử</h1>
+          <p class="mb-0">Theo dõi kết quả ôn thi Tốt nghiệp THPT của các lớp, chấm bài tự luận và quản trị học liệu trục thời gian.</p>
+        </div>
+        <div class="toolbar-group">
+          <a href="teacher-event-manage.html" class="btn-gallery btn-secondary-gallery btn-sm-gallery">Thêm sự kiện</a>
+          <a href="teacher-assignment.html" class="btn-gallery btn-primary-gallery btn-sm-gallery">Chấm bài & AI-3</a>
+        </div>
+      </div>
+
+      <section class="kpi-grid" id="teacher-kpi-grid" aria-label="Chỉ số giảng dạy"></section>
+
+      <div class="dashboard-split mb-5">
+        <section class="surface-panel panel-pad">
+          <h2 class="mb-3" style="font-size:1.3rem;">Điểm trung bình ôn thi TN THPT theo học sinh</h2>
+          <div id="teacher-class-chart"></div>
+        </section>
+        <section class="surface-panel panel-pad">
+          <h2 class="mb-3" style="font-size:1.3rem;">Trạng thái bài nộp tự luận</h2>
+          <div id="teacher-sub-donut"></div>
+        </section>
+      </div>
+
+      <section class="surface-panel panel-pad">
+        <h2 class="mb-3" style="font-size:1.3rem;">Danh sách học sinh và mức độ hoàn thành sử liệu</h2>
+        <div class="table-scroll" id="teacher-student-table"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initTeacherDashboard } from '../js/modules/teacher.js';
+    initTeacherDashboard();
+  </script>
+</body>
+</html>

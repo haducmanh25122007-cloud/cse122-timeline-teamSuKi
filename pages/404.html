@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="404 — Không tìm thấy trang yêu cầu trên TimeLine · Sử Ký Ngày Nay.">
+  <title>404 — Không tìm thấy trang | TimeLine</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container-gallery section-band">
+    <section class="surface-panel-elevated panel-pad-lg" style="max-width:640px;margin-inline:auto;text-align:center;">
+      <span class="chip chip-indigo tabular-nums mb-3">Mã trạng thái 404</span>
+      <h1 class="mb-3">Không tìm thấy trang tư liệu bạn yêu cầu</h1>
+      <p class="mb-4" style="margin-inline:auto;">
+        Đường dẫn có thể đã thay đổi hoặc không tồn tại trong mục lục triển lãm. Bạn có thể quay về trang chủ hoặc mở thẳng trục thời gian công khai.
+      </p>
+      <div class="toolbar-group" style="justify-content:center;">
+        <a href="../index.html" class="btn-gallery btn-primary-gallery">Về trang chủ</a>
+        <a href="visitor-preview.html" class="btn-gallery btn-secondary-gallery">Mở trục thời gian mẫu</a>
+        <a href="login.html" class="btn-gallery btn-ghost-gallery">Đăng nhập</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initError404Page } from '../js/modules/common.js';
+    initError404Page();
+  </script>
+</body>
+</html>

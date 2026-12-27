@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Làm bài tập tự luận môn Lịch sử, lưu bản nháp, đếm số từ trực tiếp, nộp bài và xem điểm cùng phản hồi của giáo viên.">
+  <title>Bài tập & Nộp bài tự luận | TimeLine</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Bài tập tự luận & Phản hồi giáo viên</h1>
+          <p class="mb-0">Viết bài phân tích lịch sử gắn với mốc sự kiện và sơ đồ nhân quả, lưu nháp tự do và theo dõi điểm chấm từ giáo viên.</p>
+        </div>
+        <a href="student-causality.html" class="btn-gallery btn-secondary-gallery btn-sm-gallery">Tra cứu Sơ đồ nhân quả</a>
+      </div>
+
+      <section class="dashboard-split" aria-label="Danh sách bài tập và khung soạn bài">
+        <div id="student-asg-list" style="display:grid;gap:12px;"></div>
+        <div id="student-asg-editor"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initStudentSubmission } from '../js/modules/student-submission.js';
+    initStudentSubmission();
+  </script>
+</body>
+</html>

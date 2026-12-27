@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quản lý thời kỳ và sự kiện lịch sử (CRUD + Lưu trữ/Khôi phục), ánh xạ 3 bộ SGK và gợi ý tóm tắt AI-1 cho giáo viên.">
+  <title>Quản lý sự kiện lịch sử — Giáo viên | TimeLine</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Quản lý thời kỳ & sự kiện lịch sử</h1>
+          <p class="mb-0">Tạo mới, chỉnh sửa, lưu trữ/khôi phục mốc lịch sử, gắn ảnh tư liệu chuẩn và dùng AI-1 gợi ý tóm tắt.</p>
+        </div>
+        <a href="teacher-timeline-build.html" class="btn-gallery btn-secondary-gallery btn-sm-gallery">Sang dựng Trục thời gian</a>
+      </div>
+
+      <div class="dashboard-split">
+        <section>
+          <div class="toolbar-bar">
+            <div class="toolbar-group" style="flex:1;">
+              <label class="sr-only" for="ev-search">Tìm sự kiện</label>
+              <input class="field-control" id="ev-search" type="search" placeholder="Tìm tên sự kiện, năm..." style="max-width:220px;">
+              <label class="sr-only" for="ev-filter-period">Chủ đề</label>
+              <select class="field-control" id="ev-filter-period" style="width:auto;max-width:210px;"><option value="all">Tất cả 6 chủ đề</option></select>
+              <label class="sr-only" for="ev-filter-status">Trạng thái</label>
+              <select class="field-control" id="ev-filter-status" style="width:auto;">
+                <option value="active">Đang hoạt động</option>
+                <option value="archived">Đã lưu trữ</option>
+                <option value="all">Tất cả</option>
+              </select>
+            </div>
+          </div>
+          <div id="ev-table-host"></div>
+        </section>
+
+        <aside class="surface-panel panel-pad">
+          <h2 id="ev-form-heading" class="mb-3" style="font-size:1.25rem;">Thêm mốc sự kiện lịch sử mới</h2>
+          <form id="ev-form" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="ev-title">Tên sự kiện <span class="field-required">*</span></label>
+              <input class="field-control" id="ev-title" type="text" placeholder="Ví dụ: Chiến dịch Biên giới thu – đông 1950" required aria-describedby="ev-title-err">
+              <span class="field-error" id="ev-title-err"></span>
+            </div>
+            <div class="two-col-grid" style="gap:10px;">
+              <div class="field-group">
+                <label class="field-label" for="ev-year">Năm <span class="field-required">*</span></label>
+                <input class="field-control tabular-nums" id="ev-year" type="number" placeholder="1950" required aria-describedby="ev-year-err">
+                <span class="field-error" id="ev-year-err"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ev-date-label">Mốc ngày hiển thị</label>
+                <input class="field-control" id="ev-date-label" type="text" placeholder="09–10/1950">
+              </div>
+            </div>
+            <div class="two-col-grid" style="gap:10px;">
+              <div class="field-group">
+                <label class="field-label" for="ev-scope">Phạm vi</label>
+                <select class="field-control" id="ev-scope">
+                  <option value="vietnam">Lịch sử Việt Nam</option>
+                  <option value="world">Lịch sử Thế giới</option>
+                  <option value="both">Thế giới & Việt Nam</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ev-location">Địa điểm</label>
+                <input class="field-control" id="ev-location" type="text" placeholder="Cao Bằng – Lạng Sơn">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ev-period">Chủ đề GDPT 2018</label>
+              <select class="field-control" id="ev-period"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ev-image">Ảnh tư liệu lịch sử cục bộ</label>
+              <select class="field-control" id="ev-image"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ev-summary">Tóm tắt diễn biến <span class="field-required">*</span></label>
+              <textarea class="field-control" id="ev-summary" rows="3" required aria-describedby="ev-summary-err"></textarea>
+              <span class="field-error" id="ev-summary-err"></span>
+            </div>
+
+            <div class="ai-panel mb-3" style="padding:14px;">
+              <div class="toolbar-group mb-2" style="justify-content:space-between;">
+                <strong style="font-size:0.88rem;">AI-1: Gợi ý chủ đề & tóm tắt ý nghĩa</strong>
+                <label style="font-size:0.78rem;color:var(--ink-muted);display:inline-flex;gap:6px;align-items:center;">
+                  <input type="checkbox" id="ev-ai1-sim-err"> Mô phỏng lỗi AI
+                </label>
+              </div>
+              <button type="button" class="btn-gallery btn-secondary-gallery btn-sm-gallery" id="ev-ai1-run">Chạy AI-1 phân tích</button>
+              <div id="ev-ai1-result" class="mt-2"></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="ev-significance">Ý nghĩa lịch sử</label>
+              <textarea class="field-control" id="ev-significance" rows="2"></textarea>
+            </div>
+            <div class="three-col-grid" style="gap:8px;">
+              <div class="field-group"><label class="field-label" for="ev-kntt">KNTT</label><input class="field-control" id="ev-kntt" type="text" placeholder="Bài 7"></div>
+              <div class="field-group"><label class="field-label" for="ev-ctst">CTST</label><input class="field-control" id="ev-ctst" type="text" placeholder="Bài 7"></div>
+              <div class="field-group"><label class="field-label" for="ev-cd">Cánh diều</label><input class="field-control" id="ev-cd" type="text" placeholder="Bài 7"></div>
+            </div>
+            <div class="toolbar-group">
+              <button type="submit" class="btn-gallery btn-primary-gallery">Lưu sự kiện</button>
+              <button type="button" class="btn-gallery btn-ghost-gallery" id="ev-cancel-edit" hidden>Hủy chỉnh sửa</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initTeacherEventManage } from '../js/modules/teacher.js';
+    initTeacherEventManage();
+  </script>
+</body>
+</html>
