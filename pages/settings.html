@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cài đặt giao diện Sáng/Tối, bộ sách giáo khoa mặc định, cỡ chữ đọc tài liệu và khôi phục dữ liệu mẫu trên TimeLine.">
+  <title>Cài đặt hiển thị | TimeLine — Sử Ký Ngày Nay</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Cài đặt hiển thị và học tập</h1>
+          <p class="mb-0">Tùy chỉnh chủ đề phòng trưng bày, bộ sách giáo khoa mặc định và khả năng đọc trợ năng.</p>
+        </div>
+      </div>
+
+      <div class="two-col-grid">
+        <section class="surface-panel panel-pad">
+          <h2 class="mb-3" style="font-size:1.35rem;">Giao diện & Trợ năng</h2>
+          <div class="field-group">
+            <label class="field-label" for="set-theme">Chế độ màu sắc</label>
+            <select class="field-control" id="set-theme">
+              <option value="light">Phòng trưng bày Sáng (Daylight Gallery)</option>
+              <option value="dark">Phòng trưng bày Tối (Midnight Vitrine)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="set-textbook">Bộ sách giáo khoa ưu tiên (GDPT 2018)</label>
+            <select class="field-control" id="set-textbook">
+              <option value="all">Hiển thị song song cả 3 bộ SGK</option>
+              <option value="kntt">Kết nối tri thức với cuộc sống (KNTT)</option>
+              <option value="ctst">Chân trời sáng tạo (CTST)</option>
+              <option value="cd">Cánh diều (CD)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="set-font">Cỡ chữ đọc sử liệu</label>
+            <select class="field-control" id="set-font">
+              <option value="normal">Tiêu chuẩn (16px)</option>
+              <option value="large">Cỡ chữ lớn dễ đọc (18px)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="set-motion">Chuyển động giao diện</label>
+            <select class="field-control" id="set-motion">
+              <option value="normal">Bình thường</option>
+              <option value="reduced">Giảm chuyển động (Reduced Motion)</option>
+            </select>
+          </div>
+          <button type="button" class="btn-gallery btn-primary-gallery" id="settings-save-btn">Lưu tùy chọn hiển thị</button>
+        </section>
+
+        <section class="surface-panel panel-pad">
+          <h2 class="mb-3" style="font-size:1.35rem;">Dữ liệu cục bộ (Mock API)</h2>
+          <p>Toàn bộ thao tác Tạo / Sửa / Lưu trữ và kết quả thi thử được đồng bộ vào `localStorage` để dùng ngoại tuyến hoặc trên GitHub Pages.</p>
+          <p style="font-size:0.88rem;color:var(--ink-muted);">Khi cần quay lại bộ 25 sự kiện, 26 liên kết nhân quả và 60 câu hỏi THPT nguyên bản, bạn có thể nhấn nút khôi phục bên dưới.</p>
+          <div class="toolbar-group mt-4">
+            <button type="button" class="btn-gallery btn-secondary-gallery" id="settings-reset-db-btn">Khôi phục dữ liệu mẫu gốc</button>
+            <a href="admin-config.html" class="btn-gallery btn-ghost-gallery">Mở cấu hình nâng cao</a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initSettingsPage } from '../js/modules/common.js';
+    initSettingsPage();
+  </script>
+</body>
+</html>
