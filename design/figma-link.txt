@@ -1,0 +1,17 @@
+TimeLine · Su Ky Ngay Nay (BTL-09 - CSE122)
+Design System & Desktop/Mobile Mockups Archive
+
+- Design System Tokens & 2-Pass Spec: design/design-system.md
+- Desktop & Mobile High-Res Mockups (captured directly from verified Chromium renders):
+  * design/mockups/home-desktop-light.png
+  * design/mockups/home-desktop-dark.png
+  * design/mockups/home-mobile-390.png
+  * design/mockups/student-timeline-desktop.png
+  * design/mockups/student-causality-desktop.png
+  * design/mockups/student-quiz-desktop.png
+  * design/mockups/teacher-dashboard-desktop.png
+  * design/mockups/admin-dashboard-desktop.png
+  * design/mockups/admin-config-desktop.png
+
+Figma / Canva Link (cap nhat truoc khi nop link tren vietcodedi.id.vn):
+https://github.com/haducmanh25122007-cloud/cse122-timeline-teamSuKi/tree/main/design
