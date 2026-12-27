@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Giao bài tập tự luận, chấm điểm phản hồi bài nộp của học sinh và sử dụng AI-3 sinh câu hỏi THPT (Phần I & II) chờ giáo viên duyệt.">
+  <title>Giao & chấm bài + AI-3 Ngân hàng đề | TimeLine</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Giao bài, chấm điểm & AI-3 Sinh câu hỏi ôn tập</h1>
+          <p class="mb-0">Chấm điểm bài tự luận của học sinh, giao bài mới theo lớp và duyệt câu hỏi trắc nghiệm TN THPT do AI-3 đề xuất.</p>
+        </div>
+      </div>
+
+      <section class="ai-panel mb-5" aria-labelledby="ai3-title">
+        <div class="toolbar-group mb-2" style="justify-content:space-between;">
+          <h2 id="ai3-title" class="mb-0" style="font-size:1.3rem;">AI-3: Sinh câu hỏi TN THPT gợi ý cho Giáo viên duyệt</h2>
+          <label style="font-size:0.82rem;color:var(--ink-muted);display:inline-flex;gap:6px;align-items:center;cursor:pointer;">
+            <input type="checkbox" id="ai3-sim-err"> Mô phỏng lỗi / chưa đủ độ tin cậy
+          </label>
+        </div>
+        <p style="font-size:0.9rem;margin-bottom:14px;">Chọn một mốc sự kiện và dạng câu hỏi (Phần I 4 lựa chọn hoặc Phần II Đúng/Sai chuẩn 2025). Giáo viên bắt buộc kiểm định, chỉnh sửa và duyệt trước khi lưu vào ngân hàng đề.</p>
+        <div class="toolbar-group mb-3">
+          <label class="sr-only" for="ai3-event-select">Chọn sự kiện nguồn</label>
+          <select class="field-control" id="ai3-event-select" style="width:auto;max-width:340px;"></select>
+          <label class="sr-only" for="ai3-part-select">Chọn định dạng</label>
+          <select class="field-control" id="ai3-part-select" style="width:auto;">
+            <option value="I">Phần I — Trắc nghiệm 4 đáp án</option>
+            <option value="II">Phần II — Đúng/Sai kèm đoạn tư liệu (2025)</option>
+          </select>
+          <button type="button" class="btn-gallery btn-primary-gallery btn-sm-gallery" id="ai3-run-btn">Sinh câu hỏi gợi ý</button>
+        </div>
+        <div id="ai3-stage"></div>
+      </section>
+
+      <section class="mb-5" aria-labelledby="grading-title">
+        <h2 id="grading-title" class="mb-3" style="font-size:1.35rem;">Chấm bài tự luận & Phản hồi học sinh</h2>
+        <div id="ta-submissions-host" style="display:grid;gap:14px;"></div>
+      </section>
+
+      <div class="dashboard-split">
+        <section class="surface-panel panel-pad">
+          <h2 class="mb-3" style="font-size:1.25rem;">Giao bài tập tự luận mới</h2>
+          <form id="ta-asg-form" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="ta-asg-title">Đề bài tự luận <span class="field-required">*</span></label>
+              <input class="field-control" id="ta-asg-title" type="text" placeholder="Phân tích nguyên nhân thắng lợi và bài học lịch sử..." required aria-describedby="ta-asg-title-err">
+              <span class="field-error" id="ta-asg-title-err"></span>
+            </div>
+            <div class="three-col-grid" style="gap:10px;">
+              <div class="field-group">
+                <label class="field-label" for="ta-asg-period">Chủ đề SGK</label>
+                <select class="field-control" id="ta-asg-period"></select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ta-asg-class">Lớp</label>
+                <select class="field-control" id="ta-asg-class">
+                  <option value="12A1">12A1</option>
+                  <option value="12A2">12A2</option>
+                  <option value="12C1">12C1</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="ta-asg-due">Hạn nộp <span class="field-required">*</span></label>
+                <input class="field-control" id="ta-asg-due" type="date" required aria-describedby="ta-asg-due-err">
+                <span class="field-error" id="ta-asg-due-err"></span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ta-asg-words">Số từ tối thiểu gợi ý</label>
+              <input class="field-control tabular-nums" id="ta-asg-words" type="number" value="180" min="50" max="1500">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ta-asg-inst">Hướng dẫn yêu cầu làm bài</label>
+              <textarea class="field-control" id="ta-asg-inst" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn-gallery btn-primary-gallery">Giao bài cho lớp</button>
+          </form>
+        </section>
+
+        <section>
+          <h2 class="mb-3" style="font-size:1.25rem;">Bài tập đã giao</h2>
+          <div id="ta-asg-list" style="display:grid;gap:12px;"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initTeacherAssignment } from '../js/modules/teacher.js';
+    initTeacherAssignment();
+  </script>
+</body>
+</html>
