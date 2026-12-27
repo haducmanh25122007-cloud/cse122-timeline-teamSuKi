@@ -1,0 +1,22 @@
+{
+  "name": "cse122-timeline-teamsuki",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BTL-09 TimeLine - He thong ho tro giang day va hoc tap mon Lich su THPT (GDPT 2018) - Nhom Su Ky Ngay Nay (VJZUD4)",
+  "scripts": {
+    "start": "python -m http.server 8090",
+    "api": "npx json-server --watch db.json --port 3001",
+    "verify": "node tests/verify-data.mjs"
+  },
+  "keywords": [
+    "cse122",
+    "btl-09",
+    "timeline",
+    "history",
+    "gdpt-2018",
+    "vanilla-js",
+    "bootstrap-6"
+  ],
+  "author": "Nhom Su Ky Ngay Nay (Tran Anh Tai, Ha Duc Manh, Phan Tat Quan) - CSE122-67ANM01",
+  "license": "MIT"
+}
