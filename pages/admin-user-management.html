@@ -24,33 +24,33 @@
         </div>
       </div>
 
-      <div class="dashboard-split">
-        <section>
-          <div class="toolbar-bar">
-            <div class="toolbar-group" style="flex:1;">
-              <label class="sr-only" for="au-search">Tìm người dùng</label>
-              <input class="field-control" id="au-search" type="search" placeholder="Tìm họ tên, email, lớp..." style="max-width:220px;">
-              <label class="sr-only" for="au-role-filter">Lọc vai trò</label>
-              <select class="field-control" id="au-role-filter" style="width:auto;">
-                <option value="all">Tất cả vai trò</option>
-                <option value="student">Học sinh</option>
-                <option value="teacher">Giáo viên</option>
-                <option value="admin">Quản trị viên</option>
-              </select>
-              <label class="sr-only" for="au-status-filter">Lọc trạng thái</label>
-              <select class="field-control" id="au-status-filter" style="width:auto;">
-                <option value="all">Mọi trạng thái</option>
-                <option value="active">Hoạt động</option>
-                <option value="disabled">Vô hiệu hóa</option>
-              </select>
-            </div>
+      <section class="mb-5">
+        <div class="toolbar-bar">
+          <div class="toolbar-group" style="flex:1;">
+            <label class="sr-only" for="au-search">Tìm người dùng</label>
+            <input class="field-control" id="au-search" type="search" placeholder="Tìm họ tên, email, lớp..." style="max-width:240px;">
+            <label class="sr-only" for="au-role-filter">Lọc vai trò</label>
+            <select class="field-control" id="au-role-filter" style="width:auto;">
+              <option value="all">Tất cả vai trò</option>
+              <option value="student">Học sinh</option>
+              <option value="teacher">Giáo viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+            <label class="sr-only" for="au-status-filter">Lọc trạng thái</label>
+            <select class="field-control" id="au-status-filter" style="width:auto;">
+              <option value="all">Mọi trạng thái</option>
+              <option value="active">Hoạt động</option>
+              <option value="disabled">Vô hiệu hóa</option>
+            </select>
           </div>
-          <div id="au-table-host"></div>
-        </section>
+        </div>
+        <div id="au-table-host"></div>
+      </section>
 
-        <aside class="surface-panel panel-pad">
-          <h2 id="au-form-title" class="mb-3" style="font-size:1.25rem;">Thêm tài khoản mới</h2>
-          <form id="au-form" novalidate>
+      <section class="surface-panel panel-pad">
+        <h2 id="au-form-title" class="mb-3" style="font-size:1.25rem;">Thêm tài khoản mới</h2>
+        <form id="au-form" novalidate>
+          <div class="two-col-grid" style="gap:12px;">
             <div class="field-group">
               <label class="field-label" for="au-name">Họ và tên <span class="field-required">*</span></label>
               <input class="field-control" id="au-name" type="text" required aria-describedby="au-name-err">
@@ -61,6 +61,8 @@
               <input class="field-control" id="au-email" type="email" required aria-describedby="au-email-err">
               <span class="field-error" id="au-email-err"></span>
             </div>
+          </div>
+          <div class="two-col-grid" style="gap:12px;">
             <div class="field-group">
               <label class="field-label" for="au-role">Vai trò</label>
               <select class="field-control" id="au-role">
@@ -73,13 +75,13 @@
               <label class="field-label" for="au-class">Lớp / Tổ chuyên môn</label>
               <input class="field-control" id="au-class" type="text" placeholder="12A1 hoặc Tổ Lịch sử">
             </div>
-            <div class="toolbar-group">
-              <button type="submit" class="btn-gallery btn-primary-gallery">Lưu tài khoản</button>
-              <button type="button" class="btn-gallery btn-ghost-gallery" id="au-cancel-btn" hidden>Hủy sửa</button>
-            </div>
-          </form>
-        </aside>
-      </div>
+          </div>
+          <div class="toolbar-group">
+            <button type="submit" class="btn-gallery btn-primary-gallery">Lưu tài khoản</button>
+            <button type="button" class="btn-gallery btn-ghost-gallery" id="au-cancel-btn" hidden>Hủy sửa</button>
+          </div>
+        </form>
+      </section>
     </main>
   </div>
 

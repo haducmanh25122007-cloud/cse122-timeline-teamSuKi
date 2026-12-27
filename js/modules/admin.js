@@ -83,7 +83,7 @@ export async function initAdminDashboard() {
           { label: 'Học sinh THPT', value: users.filter((u) => u.role === 'student' && u.status === 'active').length, tone: 'indigo' },
           { label: 'Giáo viên Lịch sử', value: users.filter((u) => u.role === 'teacher').length, tone: 'vermilion' },
           { label: 'Quản trị viên', value: users.filter((u) => u.role === 'admin').length, tone: 'bronze' },
-          { label: 'Tài khoản vô hiệu', value: users.filter((u) => u.status === 'disabled').length, tone: 'warning' }
+          { label: 'Tài khoản vô hiệu', value: users.filter((u) => u.status === 'disabled').length, tone: 'danger' }
         ],
         { title: 'Phân bổ tài khoản theo vai trò', centerLabel: 'Tài khoản' }
       );

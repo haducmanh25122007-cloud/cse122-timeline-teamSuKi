@@ -274,6 +274,7 @@ p {
   font-family: var(--font-sans);
   font-size: 0.92rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
   text-decoration: none;
@@ -803,7 +804,7 @@ p {
 }
 
 .app-shell.is-fullwidth .app-sidebar,
-.app-shell.is-fullwidth #app-sidebar {
+.app-shell.is-fullwidth > aside {
   display: none;
 }
 
@@ -1191,8 +1192,10 @@ p {
   position: sticky;
   top: calc(var(--header-height) + var(--space-4));
   z-index: var(--z-sticky);
-  max-height: calc(100dvh - var(--header-height) - var(--space-6));
-  overflow-y: auto;
+}
+
+.timeline-workspace .state-box {
+  grid-column: 1 / -1;
 }
 
 .source-quote {
@@ -1208,7 +1211,8 @@ p {
 
 .tab-strip {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   gap: var(--space-1);
   border-bottom: 1px solid var(--border-hairline);
   margin-bottom: var(--space-4);
@@ -1216,13 +1220,14 @@ p {
 
 .tab-btn {
   min-height: 40px;
-  padding: 0 var(--space-3);
+  padding: 0 0.65rem;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--ink-secondary);
-  font-size: 0.86rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -1300,19 +1305,22 @@ p {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   overflow: hidden;
-  min-height: 560px;
+  min-height: 540px;
+}
+
+.causality-scroll-pane {
+  width: 100%;
+  height: 540px;
+  overflow: auto;
+  cursor: grab;
+}
+
+.causality-scroll-pane:active {
+  cursor: grabbing;
 }
 
 .causality-svg {
-  width: 100%;
-  height: 560px;
   display: block;
-  cursor: grab;
-  touch-action: none;
-}
-
-.causality-svg:active {
-  cursor: grabbing;
 }
 
 .graph-node {
@@ -1804,8 +1812,8 @@ textarea.field-control {
 /* Toast Region */
 .toast-stack {
   position: fixed;
+  top: calc(var(--header-height) + var(--space-3));
   right: var(--space-5);
-  bottom: var(--space-5);
   z-index: var(--z-toast);
   display: flex;
   flex-direction: column;

@@ -42,7 +42,7 @@ function computeLayout(events, links) {
 
   const nodeW = 204;
   const nodeH = 74;
-  const colGap = 280;
+  const colGap = 336;
   const rowGap = 104;
   const padX = 36;
   const padY = 40;
@@ -265,7 +265,7 @@ export async function initStudentCausality() {
               </path>
               ${
                 inChain
-                  ? `<text x="${midX}" y="${midY}" text-anchor="middle" fill="var(--ink-primary)" font-size="10.5" font-weight="600" font-family="var(--font-sans)">${esc(l.label)}</text>`
+                  ? `<text x="${midX}" y="${midY}" text-anchor="middle" fill="var(--ink-primary)" font-size="10" font-weight="600" font-family="var(--font-sans)">${esc(l.label.length > 22 ? `${l.label.slice(0, 21)}…` : l.label)}</text>`
                   : ''
               }
             </g>
@@ -296,22 +296,27 @@ export async function initStudentCausality() {
         })
         .join('');
 
+      const scaledW = Math.round(width * zoom);
+      const scaledH = Math.round(height * zoom);
+
       stageEl.innerHTML = `
         <div class="causality-stage">
-          <svg class="causality-svg" id="causality-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Sơ đồ nhân quả lịch sử tương tác">
-            <defs>
-              <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" />
-              </marker>
-              <marker id="arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-vermilion)" />
-              </marker>
-            </defs>
-            <g id="svg-viewport" transform="translate(${panX}, ${panY}) scale(${zoom})">
-              ${edgesSvg}
-              ${nodesSvg}
-            </g>
-          </svg>
+          <div class="causality-scroll-pane" id="causality-scroll-pane" aria-label="Vùng cuộn và kéo sơ đồ nhân quả">
+            <svg class="causality-svg" id="causality-svg" width="${scaledW}" height="${scaledH}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Sơ đồ nhân quả lịch sử tương tác">
+              <defs>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" />
+                </marker>
+                <marker id="arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-vermilion)" />
+                </marker>
+              </defs>
+              <g id="svg-viewport">
+                ${edgesSvg}
+                ${nodesSvg}
+              </g>
+            </svg>
+          </div>
           <div class="graph-legend" aria-label="Chú giải loại liên kết">
             <span class="legend-swatch"><span class="legend-line"></span>Nguyên nhân trực tiếp</span>
             <span class="legend-swatch"><span class="legend-line legend-line-vermilion"></span>Bước ngoặt quyết định</span>
@@ -321,30 +326,44 @@ export async function initStudentCausality() {
         </div>
       `;
 
-      // Pan support on SVG
-      const svgEl = stageEl.querySelector('#causality-svg');
-      const vp = stageEl.querySelector('#svg-viewport');
+      // Drag-to-scroll & auto-center on active node inside crisp 1:1 readable SVG pane
+      const pane = stageEl.querySelector('#causality-scroll-pane');
+      const focusPos = positions.get(walkStepId || activeEv.id);
+      if (pane && focusPos) {
+        const targetX = Math.max(0, focusPos.x * zoom - pane.clientWidth / 2 + (focusPos.w * zoom) / 2);
+        const targetY = Math.max(0, focusPos.y * zoom - pane.clientHeight / 2 + (focusPos.h * zoom) / 2);
+        pane.scrollLeft = panX || targetX;
+        pane.scrollTop = panY || targetY;
+      }
+
       let dragging = false;
       let sx = 0;
       let sy = 0;
-      svgEl.addEventListener('mousedown', (e) => {
+      let startSL = 0;
+      let startST = 0;
+      pane?.addEventListener('mousedown', (e) => {
         if (e.target.closest('[data-node-id]')) return;
         dragging = true;
-        sx = e.clientX - panX;
-        sy = e.clientY - panY;
+        sx = e.clientX;
+        sy = e.clientY;
+        startSL = pane.scrollLeft;
+        startST = pane.scrollTop;
       });
       window.addEventListener('mouseup', () => { dragging = false; });
-      svgEl.addEventListener('mousemove', (e) => {
+      pane?.addEventListener('mousemove', (e) => {
         if (!dragging) return;
-        panX = e.clientX - sx;
-        panY = e.clientY - sy;
-        vp.setAttribute('transform', `translate(${panX}, ${panY}) scale(${zoom})`);
+        pane.scrollLeft = startSL - (e.clientX - sx);
+        pane.scrollTop = startST - (e.clientY - sy);
+        panX = pane.scrollLeft;
+        panY = pane.scrollTop;
       });
 
       stageEl.querySelectorAll('[data-node-id]').forEach((node) => {
         const pick = () => {
           stopWalkthrough();
           selectedId = node.dataset.nodeId;
+          panX = 0;
+          panY = 0;
           aiState = { status: 'idle', data: null, error: '', simulateError: false, saved: false };
           renderAll();
         };

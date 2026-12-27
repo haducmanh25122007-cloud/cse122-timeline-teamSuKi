@@ -554,6 +554,12 @@ export async function initVisitorPreviewPage() {
       renderMiniQuiz();
     }
   } catch (err) {
-    if (trackWrap) renderErrorState(trackWrap, { message: err.message, onRetry: () => initVisitorPreviewPage() });
+    const countBadge = document.getElementById('preview-result-count');
+    if (countBadge) countBadge.textContent = 'Lỗi tải dữ liệu';
+    if (inspectorEl) inspectorEl.innerHTML = '';
+    if (trackWrap) {
+      trackWrap.style.gridColumn = '1 / -1';
+      renderErrorState(trackWrap, { message: err.message, onRetry: () => { trackWrap.style.gridColumn = ''; initVisitorPreviewPage(); } });
+    }
   }
 }

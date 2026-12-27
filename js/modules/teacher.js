@@ -690,20 +690,20 @@ export async function initTeacherCausalityBuild() {
     const sample = activeLinks.slice(0, 6);
     if (svgPreview) {
       svgPreview.innerHTML = `
-        <svg class="chart-svg" viewBox="0 0 640 ${Math.max(160, sample.length * 46 + 24)}" role="img" aria-label="Xem trước các liên kết nhân quả">
+        <svg class="chart-svg" viewBox="0 0 720 ${Math.max(160, sample.length * 48 + 24)}" role="img" aria-label="Xem trước các liên kết nhân quả">
           ${sample
             .map((l, i) => {
               const a = evMap.get(l.fromEventId);
               const b = evMap.get(l.toEventId);
-              const y = 26 + i * 44;
+              const y = 26 + i * 46;
               return `
                 <g transform="translate(0, ${y})">
                   <rect x="8" y="-14" width="210" height="30" rx="5" fill="var(--bg-subtle)" stroke="var(--brand-indigo)" />
-                  <text x="16" y="5" fill="var(--ink-primary)" font-size="11" font-weight="600">${esc(`${a?.year || ''} ${(a?.title || '').slice(0, 22)}`)}</text>
-                  <line x1="218" y1="1" x2="404" y2="1" stroke="var(--accent-vermilion)" stroke-width="2" />
-                  <text x="311" y="-5" text-anchor="middle" fill="var(--accent-vermilion)" font-size="10.5" font-weight="600">${esc(l.label)}</text>
-                  <rect x="408" y="-14" width="222" height="30" rx="5" fill="var(--bg-subtle)" stroke="var(--accent-vermilion)" />
-                  <text x="416" y="5" fill="var(--ink-primary)" font-size="11" font-weight="600">${esc(`${b?.year || ''} ${(b?.title || '').slice(0, 24)}`)}</text>
+                  <text x="16" y="5" fill="var(--ink-primary)" font-size="11" font-weight="600">${esc(`${a?.year || ''} ${(a?.title || '').slice(0, 20)}`)}</text>
+                  <line x1="224" y1="1" x2="486" y2="1" stroke="var(--accent-vermilion)" stroke-width="2" />
+                  <text x="355" y="-6" text-anchor="middle" fill="var(--accent-vermilion)" font-size="10.5" font-weight="600">${esc(l.label)}</text>
+                  <rect x="492" y="-14" width="220" height="30" rx="5" fill="var(--bg-subtle)" stroke="var(--accent-vermilion)" />
+                  <text x="500" y="5" fill="var(--ink-primary)" font-size="11" font-weight="600">${esc(`${b?.year || ''} ${(b?.title || '').slice(0, 22)}`)}</text>
                 </g>
               `;
             })
