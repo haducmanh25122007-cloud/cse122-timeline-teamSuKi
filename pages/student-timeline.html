@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trục thời gian lịch sử tương tác Thế giới & Việt Nam, đối chiếu 3 bộ SGK GDPT 2018, Gallery 25 ảnh tư liệu lịch sử thật có Lightbox và trợ lý AI-1.">
+  <title>Trục thời gian & Gallery Tư liệu | TimeLine</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Trục thời gian tương tác & Gallery tư liệu thật</h1>
+          <p class="mb-0">Khám phá 25 mốc lịch sử Thế giới và Việt Nam chuẩn 3 bộ SGK, phóng to ảnh bảo tàng và dùng AI-1 tóm tắt trọng tâm ôn thi.</p>
+        </div>
+        <div class="toolbar-group">
+          <span class="chip chip-indigo tabular-nums" id="tl-count-chip">25 mốc</span>
+          <button type="button" class="filter-chip is-active" data-view-mode="horizontal">Hành lang ngang</button>
+          <button type="button" class="filter-chip" data-view-mode="vertical">Biên niên dọc</button>
+        </div>
+      </div>
+
+      <section class="toolbar-bar" aria-label="Bộ lọc trục thời gian học sinh">
+        <div class="toolbar-group" style="flex:1;min-width:240px;">
+          <label class="sr-only" for="tl-search-input">Tìm kiếm sự kiện</label>
+          <input class="field-control" id="tl-search-input" type="search" placeholder="Tìm sự kiện, năm, nhân vật..." style="max-width:240px;">
+
+          <label class="sr-only" for="tl-select-timeline">Chọn trục thời gian</label>
+          <select class="field-control" id="tl-select-timeline" style="width:auto;max-width:250px;"></select>
+
+          <label class="sr-only" for="tl-select-scope">Phạm vi</label>
+          <select class="field-control" id="tl-select-scope" style="width:auto;">
+            <option value="all">Thế giới & Việt Nam</option>
+            <option value="world">Lịch sử Thế giới</option>
+            <option value="vietnam">Lịch sử Việt Nam</option>
+          </select>
+
+          <label class="sr-only" for="tl-select-period">Chủ đề SGK</label>
+          <select class="field-control" id="tl-select-period" style="width:auto;max-width:230px;"></select>
+
+          <label class="sr-only" for="tl-select-book">Bộ sách giáo khoa</label>
+          <select class="field-control" id="tl-select-book" style="width:auto;">
+            <option value="all">Cả 3 bộ SGK</option>
+            <option value="kntt">Kết nối tri thức</option>
+            <option value="ctst">Chân trời sáng tạo</option>
+            <option value="cd">Cánh diều</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group">
+          <label for="tl-zoom-range" style="font-size:0.84rem;font-weight:600;color:var(--ink-secondary);">Thu phóng</label>
+          <input id="tl-zoom-range" type="range" min="0.8" max="1.35" step="0.1" value="1" aria-label="Thu phóng độ rộng thẻ trục thời gian">
+        </div>
+      </section>
+
+      <section class="timeline-workspace mb-5" aria-label="Trục thời gian và hồ sơ chi tiết">
+        <div id="student-timeline-stage"></div>
+        <aside id="student-timeline-inspector" class="inspector-panel" aria-label="Chi tiết sự kiện và trợ lý AI-1"></aside>
+      </section>
+
+      <section class="section-band-tight" aria-labelledby="gallery-heading" style="border-top:1px solid var(--border-hairline);">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Phòng tranh tư liệu bảo tàng</p>
+            <h2 id="gallery-heading" class="mb-1">Gallery 25 ảnh tư liệu lịch sử chân thật (Wikimedia Commons)</h2>
+            <p class="section-subtitle">Nhấn vào bất kỳ bức ảnh nào để mở Lightbox toàn màn hình có phóng to sâu và thông tin lưu trữ gốc.</p>
+          </div>
+          <div class="toolbar-group" id="gallery-filter-bar" role="group" aria-label="Lọc Gallery theo chủ đề"></div>
+        </div>
+        <div class="gallery-grid" id="student-gallery-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initStudentTimeline } from '../js/modules/student-timeline.js';
+    initStudentTimeline();
+  </script>
+</body>
+</html>
