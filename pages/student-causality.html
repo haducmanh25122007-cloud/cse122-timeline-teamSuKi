@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sơ đồ nhân quả lịch sử SVG tương tác: nối 26 quan hệ nguyên nhân – bước ngoặt – hệ quả, zoom/pan, truy vết step-by-step và trợ lý AI-2.">
+  <title>Sơ đồ nhân – quả SVG | TimeLine — Sử Ký Ngày Nay</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Sơ đồ nhân – quả lịch sử tương tác</h1>
+          <p class="mb-0">Hiểu rõ "vì sao sự kiện xảy ra": chọn một mốc bất kỳ để tô sáng chuỗi nguyên nhân tiền đề và hệ quả nối tiếp qua đồ thị SVG.</p>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn-gallery btn-vermilion btn-sm-gallery" id="cs-walkthrough-btn">Chạy truy vết từng bước</button>
+        </div>
+      </div>
+
+      <section class="toolbar-bar" aria-label="Điều khiển đồ thị nhân quả">
+        <div class="toolbar-group" style="flex:1;min-width:240px;">
+          <label class="sr-only" for="cs-scope-filter">Phạm vi sơ đồ</label>
+          <select class="field-control" id="cs-scope-filter" style="width:auto;">
+            <option value="all">Toàn bộ mạng nhân – quả (26 liên kết)</option>
+            <option value="world">Mạch Lịch sử Thế giới</option>
+            <option value="vietnam">Mạch Lịch sử Việt Nam</option>
+            <option value="both">Giao thoa Thế giới – Việt Nam</option>
+          </select>
+
+          <label class="sr-only" for="cs-event-select">Chọn nhanh sự kiện trọng tâm</label>
+          <select class="field-control" id="cs-event-select" style="width:auto;max-width:340px;"></select>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" class="btn-gallery btn-secondary-gallery btn-sm-gallery" id="cs-zoom-out" aria-label="Thu nhỏ sơ đồ">Thu nhỏ</button>
+          <button type="button" class="btn-gallery btn-secondary-gallery btn-sm-gallery" id="cs-zoom-in" aria-label="Phóng to sơ đồ">Phóng to</button>
+          <button type="button" class="btn-gallery btn-ghost-gallery btn-sm-gallery" id="cs-reset-view">Đặt lại góc nhìn</button>
+        </div>
+      </section>
+
+      <section class="causality-layout" aria-label="Bản vẽ SVG và phân tích chuỗi nhân quả">
+        <div id="causality-canvas-wrap"></div>
+        <aside id="causality-inspector" class="inspector-panel" aria-label="Chi tiết chuỗi nhân quả và AI-2"></aside>
+      </section>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initStudentCausality } from '../js/modules/student-causality.js';
+    initStudentCausality();
+  </script>
+</body>
+</html>
