@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Công cụ dựng trục thời gian cho giáo viên: chọn và sắp xếp thứ tự sự kiện, bật chế độ công khai và xem trước trực tiếp.">
+  <title>Dựng trục thời gian — Giáo viên | TimeLine</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Dựng & sắp xếp trục thời gian bài giảng</h1>
+          <p class="mb-0">Lựa chọn sự kiện theo chuyên đề, điều chỉnh thứ tự trình bày và kiểm tra xem trước trục ngang ngay lập tức.</p>
+        </div>
+        <a href="student-timeline.html" class="btn-gallery btn-secondary-gallery btn-sm-gallery">Mở góc nhìn Học sinh</a>
+      </div>
+
+      <section class="surface-panel panel-pad mb-5">
+        <h2 class="mb-3" style="font-size:1.25rem;">Trình dựng trục thời gian</h2>
+        <form id="tlb-form" novalidate>
+          <div class="two-col-grid" style="gap:14px;">
+            <div class="field-group">
+              <label class="field-label" for="tlb-title">Tên trục thời gian <span class="field-required">*</span></label>
+              <input class="field-control" id="tlb-title" type="text" placeholder="Ví dụ: Tiến trình kháng chiến chống Pháp 1945–1954" required aria-describedby="tlb-title-err">
+              <span class="field-error" id="tlb-title-err"></span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="tlb-period">Chủ đề GDPT 2018</label>
+              <select class="field-control" id="tlb-period"></select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="tlb-subtitle">Mô tả mục tiêu bài giảng</label>
+            <input class="field-control" id="tlb-subtitle" type="text" placeholder="Nêu rõ trọng tâm mốc thời gian cần học sinh ghi nhớ...">
+          </div>
+          <label class="mb-3" style="display:inline-flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer;">
+            <input type="checkbox" id="tlb-public"> Cho phép hiển thị công khai ở trang Preview cho Khách
+          </label>
+
+          <div class="two-col-grid mb-4">
+            <div class="surface-panel panel-pad" style="max-height:280px;overflow-y:auto;">
+              <h3 style="font-size:1rem;margin-bottom:8px;">1. Kho sự kiện lịch sử</h3>
+              <div id="tlb-event-pool"></div>
+            </div>
+            <div class="surface-panel panel-pad" style="max-height:280px;overflow-y:auto;">
+              <h3 style="font-size:1rem;margin-bottom:8px;">2. Thứ tự mốc đã chọn</h3>
+              <div id="tlb-selected-list" style="display:grid;gap:8px;"></div>
+            </div>
+          </div>
+
+          <div class="surface-panel panel-pad mb-4">
+            <h3 style="font-size:1rem;margin-bottom:8px;">3. Xem trước trực tiếp (Live Preview)</h3>
+            <div id="tlb-live-preview"></div>
+          </div>
+
+          <button type="submit" class="btn-gallery btn-primary-gallery">Lưu trục thời gian</button>
+        </form>
+      </section>
+
+      <section>
+        <h2 class="mb-3" style="font-size:1.3rem;">Danh sách trục thời gian hiện có</h2>
+        <div id="tlb-list" style="display:grid;gap:12px;"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initTeacherTimelineBuild } from '../js/modules/teacher.js';
+    initTeacherTimelineBuild();
+  </script>
+</body>
+</html>
