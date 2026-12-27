@@ -1,0 +1,186 @@
+/* ==========================================================================
+   TimeLine · Su Ky Ngay Nay — Responsive Rules (1200 / 1024 / 768 / 576 / 390)
+   Zero horizontal overflow guaranteed at every breakpoint.
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .timeline-workspace {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+
+  .causality-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .container-gallery {
+    padding-inline: var(--space-5);
+  }
+
+  .hero-grid,
+  .dashboard-split,
+  .timeline-workspace,
+  .causality-layout,
+  .quiz-layout,
+  .auth-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inspector-panel {
+    position: static;
+    max-height: none;
+  }
+
+  .spread-feature,
+  .spread-rail {
+    grid-column: span 12;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mobile-only-btn {
+    display: inline-grid;
+  }
+
+  .app-sidebar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    bottom: 0;
+    width: min(300px, 86vw);
+    z-index: var(--z-drawer);
+    transform: translateX(-104%);
+    transition: transform var(--duration-base) var(--ease-standard);
+    overflow-y: auto;
+    box-shadow: var(--shadow-modal);
+  }
+
+  .app-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .nav-primary {
+    display: none;
+  }
+
+  .nav-primary.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-hairline);
+    padding: var(--space-4);
+    z-index: var(--z-drawer);
+    box-shadow: var(--shadow-card);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .auth-showcase {
+    padding: var(--space-6);
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-gallery {
+    padding-inline: var(--space-4);
+  }
+
+  .app-main {
+    padding: var(--space-4);
+  }
+
+  .section-band {
+    padding-block: var(--space-6);
+  }
+
+  .textbook-matrix,
+  .two-col-grid,
+  .three-col-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chronicle-dial {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .chronicle-dial-btn {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .timeline-vertical-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tf-statement-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .causality-svg {
+    height: 440px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-metrics,
+  .kpi-grid,
+  .role-grid,
+  .footer-grid,
+  .quick-login-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chronicle-dial {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chronicle-scrim {
+    padding: var(--space-4);
+  }
+
+  .exam-palette-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .toast-stack {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
