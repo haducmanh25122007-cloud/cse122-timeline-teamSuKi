@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quản lý tài khoản người dùng (Học sinh, Giáo viên, Quản trị viên): tạo, sửa, phân lớp và vô hiệu hóa/kích hoạt lại.">
+  <title>Quản lý tài khoản — Quản trị viên | TimeLine</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Quản lý tài khoản & phân quyền</h1>
+          <p class="mb-0">Tạo mới, chỉnh sửa vai trò, gán lớp học và vô hiệu hóa / kích hoạt tài khoản trên hệ thống.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-split">
+        <section>
+          <div class="toolbar-bar">
+            <div class="toolbar-group" style="flex:1;">
+              <label class="sr-only" for="au-search">Tìm người dùng</label>
+              <input class="field-control" id="au-search" type="search" placeholder="Tìm họ tên, email, lớp..." style="max-width:220px;">
+              <label class="sr-only" for="au-role-filter">Lọc vai trò</label>
+              <select class="field-control" id="au-role-filter" style="width:auto;">
+                <option value="all">Tất cả vai trò</option>
+                <option value="student">Học sinh</option>
+                <option value="teacher">Giáo viên</option>
+                <option value="admin">Quản trị viên</option>
+              </select>
+              <label class="sr-only" for="au-status-filter">Lọc trạng thái</label>
+              <select class="field-control" id="au-status-filter" style="width:auto;">
+                <option value="all">Mọi trạng thái</option>
+                <option value="active">Hoạt động</option>
+                <option value="disabled">Vô hiệu hóa</option>
+              </select>
+            </div>
+          </div>
+          <div id="au-table-host"></div>
+        </section>
+
+        <aside class="surface-panel panel-pad">
+          <h2 id="au-form-title" class="mb-3" style="font-size:1.25rem;">Thêm tài khoản mới</h2>
+          <form id="au-form" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="au-name">Họ và tên <span class="field-required">*</span></label>
+              <input class="field-control" id="au-name" type="text" required aria-describedby="au-name-err">
+              <span class="field-error" id="au-name-err"></span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="au-email">Email <span class="field-required">*</span></label>
+              <input class="field-control" id="au-email" type="email" required aria-describedby="au-email-err">
+              <span class="field-error" id="au-email-err"></span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="au-role">Vai trò</label>
+              <select class="field-control" id="au-role">
+                <option value="student">Học sinh THPT</option>
+                <option value="teacher">Giáo viên Lịch sử</option>
+                <option value="admin">Quản trị viên</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="au-class">Lớp / Tổ chuyên môn</label>
+              <input class="field-control" id="au-class" type="text" placeholder="12A1 hoặc Tổ Lịch sử">
+            </div>
+            <div class="toolbar-group">
+              <button type="submit" class="btn-gallery btn-primary-gallery">Lưu tài khoản</button>
+              <button type="button" class="btn-gallery btn-ghost-gallery" id="au-cancel-btn" hidden>Hủy sửa</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initAdminUserManagement } from '../js/modules/admin.js';
+    initAdminUserManagement();
+  </script>
+</body>
+</html>
