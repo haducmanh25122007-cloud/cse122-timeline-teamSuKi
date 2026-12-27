@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="403 — Không có quyền truy cập trang theo vai trò hiện tại trên TimeLine.">
+  <title>403 — Không có quyền truy cập | TimeLine</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container-gallery section-band">
+    <section class="surface-panel-elevated panel-pad-lg" style="max-width:640px;margin-inline:auto;text-align:center;">
+      <span class="chip chip-vermilion tabular-nums mb-3">Mã trạng thái 403</span>
+      <h1 class="mb-3">Bạn chưa có quyền truy cập không gian này</h1>
+      <p id="error-403-detail" class="mb-4" style="margin-inline:auto;">
+        Trang bạn yêu cầu thuộc phạm vi phân quyền của một vai trò khác. Hãy đăng nhập đúng vai trò hoặc chọn nhanh vai trò kiểm thử bên dưới.
+      </p>
+      <div class="toolbar-group mb-4" style="justify-content:center;">
+        <button type="button" class="btn-gallery btn-primary-gallery btn-sm-gallery" data-switch-role="student">Vào vai trò Học sinh</button>
+        <button type="button" class="btn-gallery btn-vermilion btn-sm-gallery" data-switch-role="teacher">Vào vai trò Giáo viên</button>
+        <button type="button" class="btn-gallery btn-secondary-gallery btn-sm-gallery" data-switch-role="admin">Vào vai trò Quản trị</button>
+      </div>
+      <div class="toolbar-group" style="justify-content:center;">
+        <a href="../index.html" class="btn-gallery btn-ghost-gallery btn-sm-gallery">Về trang chủ</a>
+        <a href="login.html" class="btn-gallery btn-secondary-gallery btn-sm-gallery">Mở trang đăng nhập</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initError403Page } from '../js/modules/common.js';
+    initError403Page();
+  </script>
+</body>
+</html>

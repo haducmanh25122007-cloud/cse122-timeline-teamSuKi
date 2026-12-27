@@ -798,6 +798,15 @@ p {
   min-height: calc(100dvh - var(--header-height));
 }
 
+.app-shell.is-fullwidth {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app-shell.is-fullwidth .app-sidebar,
+.app-shell.is-fullwidth #app-sidebar {
+  display: none;
+}
+
 .app-sidebar {
   background-color: var(--bg-surface);
   border-right: 1px solid var(--border-hairline);

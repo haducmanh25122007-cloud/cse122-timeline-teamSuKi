@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trung tâm thông báo điểm chấm tự luận, lịch thi thử THPT và cập nhật hệ thống TimeLine.">
+  <title>Thông báo | TimeLine — Sử Ký Ngày Nay</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Thông báo học tập và hệ thống</h1>
+          <p class="mb-0">Theo dõi kết quả chấm bài, hạn nộp tự luận, đề thi thử mới và trạng thái hệ thống.</p>
+        </div>
+        <button type="button" class="btn-gallery btn-secondary-gallery btn-sm-gallery" id="mark-all-read-btn">Đánh dấu tất cả đã đọc</button>
+      </div>
+
+      <div class="toolbar-group mb-4" role="group" aria-label="Lọc trạng thái thông báo">
+        <button type="button" class="filter-chip is-active" data-ntf-filter="all">Tất cả</button>
+        <button type="button" class="filter-chip" data-ntf-filter="unread">Chưa đọc</button>
+        <button type="button" class="filter-chip" data-ntf-filter="read">Đã đọc</button>
+      </div>
+
+      <div id="notifications-list" style="display:grid;gap:14px;"></div>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initNotificationsPage } from '../js/modules/common.js';
+    initNotificationsPage();
+  </script>
+</body>
+</html>
