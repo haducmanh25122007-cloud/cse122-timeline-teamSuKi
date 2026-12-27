@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cấu hình 6 giai đoạn lịch sử, ánh xạ 3 bộ sách giáo khoa GDPT 2018, nguồn Mock API / LocalStorage và mô phỏng trạng thái kiểm thử.">
+  <title>Cấu hình giai đoạn & SGK — Quản trị viên | TimeLine</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
+  <header id="site-header"></header>
+
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+    <main id="main-content" class="app-main">
+      <div class="page-header">
+        <div>
+          <h1>Cấu hình giai đoạn lịch sử, 3 bộ SGK & Mock API</h1>
+          <p class="mb-0">Quản trị danh mục chủ đề GDPT 2018, cấu hình kết nối JSON Server và bật/tắt chế độ mô phỏng trạng thái (Tải / Rỗng / Lỗi).</p>
+        </div>
+      </div>
+
+      <section class="surface-panel panel-pad mb-5">
+        <h2 class="mb-3" style="font-size:1.3rem;">Cấu hình nguồn dữ liệu & Mô phỏng trạng thái kiểm thử</h2>
+        <div class="three-col-grid mb-3">
+          <div class="field-group mb-0">
+            <label class="field-label" for="ac-api-mode">Chế độ nguồn dữ liệu</label>
+            <select class="field-control" id="ac-api-mode">
+              <option value="local">LocalStorage (tự nạp assets/data/db.json)</option>
+              <option value="remote">JSON Server / MockAPI (fallback cục bộ)</option>
+            </select>
+          </div>
+          <div class="field-group mb-0">
+            <label class="field-label" for="ac-api-url">Địa chỉ JSON Server / MockAPI</label>
+            <input class="field-control" id="ac-api-url" type="url" value="http://localhost:3001">
+          </div>
+          <div class="field-group mb-0">
+            <label class="field-label" for="ac-sim-state">Mô phỏng trạng thái UI (BTL-09)</label>
+            <select class="field-control" id="ac-sim-state">
+              <option value="normal">Bình thường (Dữ liệu đầy đủ)</option>
+              <option value="loading">Mô phỏng Đang tải (Loading chậm)</option>
+              <option value="empty">Mô phỏng Dữ liệu rỗng (Empty State)</option>
+              <option value="error">Mô phỏng Lỗi API (Error + Thử lại)</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn-gallery btn-primary-gallery btn-sm-gallery" id="ac-save-api-btn">Lưu cấu hình API</button>
+          <button type="button" class="btn-gallery btn-secondary-gallery btn-sm-gallery" id="ac-test-api-btn">Kiểm tra kết nối JSON Server</button>
+          <button type="button" class="btn-gallery btn-vermilion btn-sm-gallery" id="ac-reset-seed-btn">Khôi phục toàn bộ dữ liệu gốc</button>
+        </div>
+        <p id="ac-api-status" class="mt-2 mb-0" style="font-size:0.84rem;color:var(--ink-muted);" aria-live="polite"></p>
+      </section>
+
+      <div class="dashboard-split">
+        <section>
+          <h2 class="mb-3" style="font-size:1.3rem;">Danh mục Chủ đề / Giai đoạn lịch sử</h2>
+          <div id="ac-periods-host"></div>
+        </section>
+
+        <aside class="surface-panel panel-pad">
+          <h2 class="mb-3" style="font-size:1.25rem;">Thêm / Sửa chủ đề lịch sử</h2>
+          <form id="ac-period-form" novalidate>
+            <div class="two-col-grid" style="gap:10px;">
+              <div class="field-group">
+                <label class="field-label" for="acp-code">Mã chủ đề <span class="field-required">*</span></label>
+                <input class="field-control" id="acp-code" type="text" placeholder="CD7" required aria-describedby="acp-code-err">
+                <span class="field-error" id="acp-code-err"></span>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="acp-scope">Phạm vi</label>
+                <select class="field-control" id="acp-scope">
+                  <option value="vietnam">Lịch sử Việt Nam</option>
+                  <option value="world">Lịch sử Thế giới</option>
+                  <option value="both">Thế giới & Việt Nam</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="acp-name">Tên chủ đề <span class="field-required">*</span></label>
+              <input class="field-control" id="acp-name" type="text" required aria-describedby="acp-name-err">
+              <span class="field-error" id="acp-name-err"></span>
+            </div>
+            <div class="two-col-grid" style="gap:10px;">
+              <div class="field-group">
+                <label class="field-label" for="acp-start">Năm bắt đầu</label>
+                <input class="field-control tabular-nums" id="acp-start" type="number" value="1945">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="acp-end">Năm kết thúc</label>
+                <input class="field-control tabular-nums" id="acp-end" type="number" value="2025" aria-describedby="acp-end-err">
+                <span class="field-error" id="acp-end-err"></span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="acp-desc">Mô tả tóm tắt</label>
+              <textarea class="field-control" id="acp-desc" rows="2"></textarea>
+            </div>
+            <div class="three-col-grid" style="gap:8px;">
+              <div class="field-group"><label class="field-label" for="acp-kntt">KNTT</label><input class="field-control" id="acp-kntt" type="text" placeholder="Bài ..."></div>
+              <div class="field-group"><label class="field-label" for="acp-ctst">CTST</label><input class="field-control" id="acp-ctst" type="text" placeholder="Bài ..."></div>
+              <div class="field-group"><label class="field-label" for="acp-cd">Cánh diều</label><input class="field-control" id="acp-cd" type="text" placeholder="Bài ..."></div>
+            </div>
+            <button type="submit" class="btn-gallery btn-primary-gallery">Lưu chủ đề</button>
+          </form>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initAdminConfig } from '../js/modules/admin.js';
+    initAdminConfig();
+  </script>
+</body>
+</html>
